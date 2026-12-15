@@ -24,6 +24,21 @@ if [[ "$(git -C "$sdk_dir" rev-parse HEAD)" != "$sdk_commit" ]]; then
     exit 1
 fi
 
+# Android NDK Clang and the runner's clang-scan-deps may be different builds.
+# ZenLib and MediaInfo use precompiled headers but do not use C++ modules;
+# avoid scanning those ports with an incompatible host clang-scan-deps.
+for triplet in "$sdk_dir"/cmake/vcpkg_overlay_triplets/*-android-mega.cmake; do
+    if ! grep -q 'MEGABRIDGE_DISABLE_MEDIA_MODULE_SCAN' "$triplet"; then
+        cat >> "$triplet" <<'CMAKE'
+
+# MEGABRIDGE_DISABLE_MEDIA_MODULE_SCAN
+if(PORT STREQUAL "libzen" OR PORT STREQUAL "libmediainfo")
+    list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS -DCMAKE_CXX_SCAN_FOR_MODULES=OFF)
+endif()
+CMAKE
+    fi
+done
+
 # The upstream Android build uses the Android default, which enables libuv.
 (
     cd "$sdk_dir/examples/android/ExampleApp/app/src/main/jni"

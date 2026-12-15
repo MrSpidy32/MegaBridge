@@ -31,7 +31,7 @@ export VCPKG_ROOT=/path/to/vcpkg
 ./gradlew assembleDebug
 ```
 
-Set `BUILD_ARCHS=arm64-v8a` before running the native build to limit it to that ABI; otherwise the upstream script builds multiple architectures. The script checks out the pinned SDK into `.deps/sdk`, invokes its Android build, and copies generated Java bindings and shared libraries into ignored build inputs. The SDK enables libuv by default on Android, which its HTTP/WebDAV and FTP APIs need. All generated bindings and libraries must come from the same SDK revision.
+Set `BUILD_ARCHS=arm64-v8a` before running the native build to limit it to that ABI; otherwise the upstream script builds multiple architectures. The script checks out the pinned SDK into `.deps/sdk`, adjusts its Android triplets to avoid incompatible host Clang module scanning in ZenLib and MediaInfo, invokes its Android build, and copies generated Java bindings and shared libraries into ignored build inputs. The SDK enables libuv by default on Android, which its HTTP/WebDAV and FTP APIs need. All generated bindings and libraries must come from the same SDK revision.
 
 The [Android build workflow](.github/workflows/android.yml) prepares the Android SDK, NDK, vcpkg, and native bindings, then builds an ARM64 debug APK and uploads it as an Actions artifact. It runs on pushes, pull requests, or manually. This is a debug build of the incomplete app, not a signed release.
 
