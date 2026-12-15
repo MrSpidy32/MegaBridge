@@ -28,7 +28,7 @@ jobs:
       - name: Install Android tools and native build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y swig autoconf automake libtool libtool-bin pkg-config ninja-build
+          sudo apt-get install -y swig autoconf automake autoconf-archive libtool libtool-bin pkg-config ninja-build
           sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006'
           echo "NDK_ROOT=$ANDROID_HOME/ndk/27.1.12297006" >> "$GITHUB_ENV"
       - name: Prepare vcpkg
