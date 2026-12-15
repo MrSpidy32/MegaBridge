@@ -20,7 +20,7 @@ The example's application key is inherited for development only; check MEGA's de
 
 ## Building the native SDK and app
 
-The native build needs several gigabytes of free disk space. Install JDK 21, Android SDK with platform 36, NDK 27.1.12297006 or newer, CMake, SWIG, autotools, and the dependencies described in the [upstream Android example](https://github.com/meganz/sdk/tree/6b382d59be1034037ff7db03b0f3b75633af1c05/examples/android/ExampleApp). Clone [vcpkg](https://github.com/microsoft/vcpkg) separately and set these environment variables to your own installation paths:
+The native build needs several gigabytes of free disk space. Install JDK 21, Android SDK with platform 36, NDK 27.1.12297006 or newer, CMake, SWIG, autotools (including `autoconf-archive`), and the dependencies described in the [upstream Android example](https://github.com/meganz/sdk/tree/6b382d59be1034037ff7db03b0f3b75633af1c05/examples/android/ExampleApp). Clone [vcpkg](https://github.com/microsoft/vcpkg) separately and set these environment variables to your own installation paths:
 
 ```sh
 export JAVA_HOME=/path/to/jdk-21
