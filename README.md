@@ -4,7 +4,7 @@ An Android MEGA client started from the official MEGA SDK Android example at SDK
 
 ## Current source
 
-The upstream example supplies account login and browsing of the cloud drive. This project adds source for creating folders, renaming nodes, moving nodes to the rubbish bin, and viewing account storage and transfer usage where the SDK reports it. These additions have not been compiled or exercised on a device yet. The inherited example does not yet support two-factor login or persistent sessions.
+The upstream example supplies account login and browsing of the cloud drive. This project adds source for creating folders, renaming nodes, moving nodes to the rubbish bin, and viewing account storage and transfer usage where the SDK reports it. Kotlin compilation against generated SDK bindings has passed; the app has not yet been exercised on a device. The inherited example does not yet support two-factor login or persistent sessions.
 
 The example's application key is inherited for development only; check MEGA's developer requirements and use your own application identification when distributing an app. Passwords and link keys must never be logged. Backups are disabled in the example manifest.
 
@@ -35,7 +35,7 @@ Set `BUILD_ARCHS=arm64-v8a` before running the native build to limit it to that 
 
 The [Android build workflow](.github/workflows/android.yml) prepares the Android SDK, NDK, vcpkg, and native bindings, then builds an ARM64 debug APK and uploads it as an Actions artifact. It runs on pushes, pull requests, or manually. This is a debug build of the incomplete app, not a signed release.
 
-This setup has not yet been validated end-to-end in this workspace. The Android SDK, NDK, SWIG, and vcpkg are not installed here, and free space is insufficient for the native build. No claim is made that the current project compiles or that the added actions work on a device.
+The full native SDK and APK build has not yet been validated end-to-end. Android and native tools used for development in this workspace are staged temporarily under `/tmp`; a normal checkout needs the prerequisites above. A successful Kotlin compile alone does not establish that the added actions work on a device.
 
 ## Sources and license
 
