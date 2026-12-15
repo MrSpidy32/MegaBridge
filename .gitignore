@@ -21,6 +21,8 @@
 # Gradle:
 .gradle
 .deps/
+*.jks
+*.keystore
 
 ## File-based project format:
 *.ipr

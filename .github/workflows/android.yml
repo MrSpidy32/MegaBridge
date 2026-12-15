@@ -57,7 +57,19 @@ jobs:
           path: .deps/vcpkg-cache
           key: megabridge-vcpkg-linux-arm64-${{ github.run_id }}
       - name: Build Android debug APK
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          ANDROID_SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+          ANDROID_SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          ANDROID_SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ] && [ -n "$ANDROID_SIGNING_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_SIGNING_KEY_ALIAS" ] && [ -n "$ANDROID_SIGNING_KEY_PASSWORD" ]; then
+            export ANDROID_SIGNING_KEYSTORE="${RUNNER_TEMP}/megabridge-signing.jks"
+            printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_SIGNING_KEYSTORE"
+            chmod 600 "$ANDROID_SIGNING_KEYSTORE"
+            trap 'rm -f "$ANDROID_SIGNING_KEYSTORE"' EXIT
+          fi
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: megabridge-debug-arm64

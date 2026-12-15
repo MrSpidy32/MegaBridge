@@ -14,8 +14,8 @@ android {
         applicationId = "app.megabridge.android"
         minSdk = 28
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.3.1"
     }
 
     sourceSets.getByName("main") {
@@ -24,8 +24,37 @@ android {
         jniLibs.setSrcDirs(listOf("src/main/jniLibs"))
     }
 
+    val ciStorePath = System.getenv("ANDROID_SIGNING_KEYSTORE")
+    val ciStorePassword = System.getenv("ANDROID_SIGNING_KEYSTORE_PASSWORD")
+    val ciKeyAlias = System.getenv("ANDROID_SIGNING_KEY_ALIAS")
+    val ciKeyPassword = System.getenv("ANDROID_SIGNING_KEY_PASSWORD")
+    val hasCiSigning = !ciStorePath.isNullOrBlank() &&
+        !ciStorePassword.isNullOrBlank() &&
+        !ciKeyAlias.isNullOrBlank() &&
+        !ciKeyPassword.isNullOrBlank() &&
+        file(ciStorePath).exists()
+
+    signingConfigs {
+        if (hasCiSigning) {
+            create("persistent") {
+                storeFile = file(ciStorePath)
+                storePassword = ciStorePassword
+                keyAlias = ciKeyAlias
+                keyPassword = ciKeyPassword
+            }
+        }
+    }
+
     buildTypes {
+        getByName("debug") {
+            if (hasCiSigning) {
+                signingConfig = signingConfigs.getByName("persistent")
+            }
+        }
         release {
+            if (hasCiSigning) {
+                signingConfig = signingConfigs.getByName("persistent")
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android.txt"),
