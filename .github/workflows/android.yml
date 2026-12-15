@@ -46,7 +46,9 @@ jobs:
           key: megabridge-vcpkg-linux-arm64-${{ github.run_id }}
           restore-keys: megabridge-vcpkg-linux-arm64-
       - name: Build MEGA SDK bindings
-        run: ./scripts/build-mega-sdk.sh
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+          ./scripts/build-mega-sdk.sh
       - name: Save native dependency cache
         if: always()
         continue-on-error: true
