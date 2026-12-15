@@ -6,6 +6,7 @@ object LocalServerBridge {
         val raw = api.getMegaApi()
         if (raw.httpServerIsRunning() != 0) raw.httpServerStop()
         if (!raw.httpServerStart(localOnly, 8080)) return null
+        raw.httpServerEnableFileServer(true)
         raw.httpServerEnableFolderServer(true)
         return raw.httpServerGetLocalWebDavLink(node).also { if (it == null) raw.httpServerStop() }
     }

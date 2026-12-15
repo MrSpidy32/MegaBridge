@@ -77,8 +77,16 @@ class ServerService : Service() {
 
     private fun lanAddress(): String? {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        return cm.getLinkProperties(cm.activeNetwork)?.linkAddresses?.map { it.address }
+        val active = cm.getLinkProperties(cm.activeNetwork)?.linkAddresses?.map { it.address }
             ?.firstOrNull { it is Inet4Address && it.isSiteLocalAddress && !it.isLoopbackAddress }?.hostAddress
+        if (active != null) return active
+        return runCatching {
+            java.net.NetworkInterface.getNetworkInterfaces()?.asSequence()
+                ?.filter { it.isUp && !it.isLoopback }
+                ?.flatMap { it.inetAddresses.asSequence() }
+                ?.firstOrNull { it is Inet4Address && it.isSiteLocalAddress && !it.isLoopbackAddress }
+                ?.hostAddress
+        }.getOrNull()
     }
 
     override fun onDestroy() {

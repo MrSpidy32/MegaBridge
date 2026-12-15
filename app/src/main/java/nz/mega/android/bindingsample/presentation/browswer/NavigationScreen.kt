@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel as composeViewModel
 import nz.mega.android.bindingsample.R
+import nz.mega.sdk.LocalServerBridge
 import nz.mega.sdk.MegaNode
 import nz.mega.sdk.MegaShare
 import nz.mega.sdk.MegaApiJava
@@ -238,7 +239,7 @@ fun NavigationScreen(
                                     DropdownMenuItem(text = { Text("New folder") }, onClick = { menuOpen = false; name = ""; dialog = "create" })
                                     DropdownMenuItem(text = { Text("WebDAV / FTP") }, onClick = { menuOpen = false; serverHandle = folder })
                                 }
-                                DropdownMenuItem(text = { Text("Sign out") }, onClick = { menuOpen = false; context.stopService(Intent(context, ServerService::class.java)); PublicSessions.clearAccountAuth(); viewModel.logout() })
+                                DropdownMenuItem(text = { Text("Sign out") }, onClick = { menuOpen = false; context.stopService(Intent(context, ServerService::class.java)); LocalServerBridge.stopWebdav(api); LocalServerBridge.stopFtp(api); PublicSessions.clearAccountAuth(); viewModel.logout() })
                             }
                         }
                     }
