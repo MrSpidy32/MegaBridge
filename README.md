@@ -1,22 +1,19 @@
 # MegaBridge (early development)
 
-An Android MEGA client started from the official MEGA SDK Android example at SDK commit `6b382d59be1034037ff7db03b0f3b75633af1c05`. This is a work in progress, not a finished or verified app. No APK is included.
+An Android MEGA client started from the official MEGA SDK Android example at SDK commit `6b382d59be1034037ff7db03b0f3b75633af1c05`. This is a work in progress, not a finished or verified app.
 
-## Current source
+## Features
 
-The upstream example supplies account login and browsing of the cloud drive. This project adds source for creating folders, renaming nodes, moving nodes to the rubbish bin, and viewing account storage and transfer usage where the SDK reports it. Kotlin compilation against generated SDK bindings has passed; the app has not yet been exercised on a device. The inherited example does not yet support two-factor login or persistent sessions.
+- Sign in to a free or paid account, browse its cloud drive, create folders, rename and move owned files to the rubbish bin, and create share links for owned nodes.
+- Open modern and legacy MEGA file and folder links without an account. Public folders are browsed in a separate read-only session; when signed in, the account authorization is passed to the public-folder session so MEGA can apply account transfer benefits.
+- Preview supported images and videos through the SDK's loopback streaming server, and download individual files with Android's save picker. Downloads use temporary app storage and require enough free space for the file; leave the app open during a transfer.
+- Save bookmarks and link history in app-private storage, clear history, and export both as JSON. Exports contain link keys and should be treated like the links themselves.
+- Serve account-owned folders over SDK WebDAV or FTP. Servers default to local-only access and run with a foreground notification. LAN mode listens on all interfaces and exposes unencrypted, unauthenticated access; use it only on a trusted network. FTP uses port 2121 and passive ports 20000–20019; WebDAV uses port 8080.
+- Show account storage and transfer usage when reported by MEGA and request a per-file free-transfer estimate where supported. MEGA does not expose a fixed remaining byte count for all guest/IP quotas.
 
-The example's application key is inherited for development only; check MEGA's developer requirements and use your own application identification when distributing an app. Passwords and link keys must never be logged. Backups are disabled in the example manifest.
+This is an early development build. Device playback formats depend on Android's media support. The app does not yet include full SDK or MEGAcmd feature parity, persistent account sessions, MFA login, background-resilient downloads, whole-folder download, or import of exported bookmarks. The server and public-link flows need device and network testing.
 
-## Still to implement
-
-- Open MEGA file and folder links, both in the app and through Android's link handling. Browse public folders without logging in; support public links alongside an account without replacing its session.
-- Guest downloads, image and video viewing, and a transfer queue with progress, cancellation, quota errors, and Android background execution.
-- Bookmarks and history in app-private storage, with explicit export. Links can contain decryption keys: protect these records and warn when exporting them. Support clearing history and deleting bookmarks.
-- Account-only actions such as generating and managing share links, with ownership and permissions checked against the SDK rather than inferred from login alone. Public link browsing stays read-only.
-- The SDK's WebDAV and FTP servers, including Android foreground service lifecycle, stop controls and a default loopback-only listener. LAN access should be opt-in and explain its authentication and transport protections. Native servers must be evaluated before exposing them on a network.
-- Guest quota status per IP when MEGA exposes it. The SDK's free-quota estimate concerns selected transfers and is a status, not a universal exact remaining-byte counter. Account mode should report the account's storage and transfer balances when available; distinguish unavailable or variable values from zero.
-- MFA, persistence, uploads, downloads and other SDK/MEGAcmd features. This project does not yet provide full SDK or MEGAcmd feature parity.
+The example's application key is inherited for development only; check MEGA's developer requirements and use your own application identification when distributing an app. Passwords and link keys must never be logged. Backups are disabled in the manifest.
 
 ## Building the native SDK and app
 
@@ -35,7 +32,7 @@ Set `BUILD_ARCHS=arm64-v8a` before running the native build to limit it to that 
 
 The [Android build workflow](.github/workflows/android.yml) prepares the Android SDK, NDK, vcpkg, and native bindings, then builds an ARM64 debug APK and uploads it as an Actions artifact. It runs on pushes, pull requests, or manually. This is a debug build of the incomplete app, not a signed release.
 
-The full native SDK and APK build has not yet been validated end-to-end. Android and native tools used for development in this workspace are staged temporarily under `/tmp`; a normal checkout needs the prerequisites above. A successful Kotlin compile alone does not establish that the added actions work on a device.
+The Android workflow builds a debug APK; successful compilation does not establish that the new functionality works on a device. Debug APKs produced by different GitHub-hosted runners may use different signing keys, requiring the previous debug build to be uninstalled before installation.
 
 ## Sources and license
 

@@ -57,7 +57,7 @@ jobs:
           path: .deps/vcpkg-cache
           key: megabridge-vcpkg-linux-arm64-${{ github.run_id }}
       - name: Build Android debug APK
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: megabridge-debug-arm64

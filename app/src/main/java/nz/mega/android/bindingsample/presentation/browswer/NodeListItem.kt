@@ -77,11 +77,7 @@ fun NodeListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(enabled = node.isFolder) {
-                if (node.isFolder) {
-                    onNodeClick(nodeInfo)
-                }
-            }
+            .clickable { onNodeClick(nodeInfo) }
             .padding(horizontal = 5.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

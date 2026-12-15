@@ -38,6 +38,7 @@ import nz.mega.sdk.MegaError
 import nz.mega.sdk.MegaNode
 import nz.mega.sdk.MegaRequest
 import nz.mega.sdk.MegaRequestListenerInterface
+import nz.mega.sdk.MegaShare
 
 class NavigationViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -106,16 +107,19 @@ class NavigationViewModel(application: Application) : AndroidViewModel(applicati
         val folder = currentFolderHandle() ?: return
         val api = getApplication<DemoAndroidApplication>().getMegaApi()
         val parent = api.getNodeByHandle(folder) ?: return
+        if (api.isLoggedIn() == 0 || api.getAccess(parent) != MegaShare.ACCESS_OWNER) return
         mutate { api.createFolder(name.trim(), parent, it) }
     }
 
     fun rename(node: MegaNode, name: String) {
         val api = getApplication<DemoAndroidApplication>().getMegaApi()
+        if (api.isLoggedIn() == 0 || api.getAccess(node) != MegaShare.ACCESS_OWNER) return
         mutate { api.renameNode(node, name.trim(), it) }
     }
 
     fun moveToRubbish(node: MegaNode) {
         val api = getApplication<DemoAndroidApplication>().getMegaApi()
+        if (api.isLoggedIn() == 0 || api.getAccess(node) != MegaShare.ACCESS_OWNER) return
         val rubbish = api.rubbishNode ?: run {
             _uiState.value = NavigationUiState.Error("Rubbish bin is unavailable", currentFolderHandle() ?: -1L)
             return

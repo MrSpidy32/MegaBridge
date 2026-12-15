@@ -21,6 +21,7 @@
 package nz.mega.android.bindingsample.presentation.login
 
 import android.os.Bundle
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
@@ -39,6 +40,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import nz.mega.android.bindingsample.navigation.Screen
 import nz.mega.android.bindingsample.presentation.browswer.NavigationScreen
+import nz.mega.android.bindingsample.features.LinkActivity
 
 class MainActivity : ComponentActivity() {
 
@@ -61,7 +63,8 @@ class MainActivity : ComponentActivity() {
                                 navController.navigate(Screen.Navigation) {
                                     popUpTo(Screen.Login) { inclusive = true }
                                 }
-                            }
+                            },
+                            onOpenLinks = { startActivity(Intent(this@MainActivity, LinkActivity::class.java)) }
                         )
                     }
                     composable(Screen.Navigation) {
@@ -84,7 +87,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun LoginScreenContent(
     viewModel: MainActivityViewModel,
-    onLoginSuccess: () -> Unit
+    onLoginSuccess: () -> Unit,
+    onOpenLinks: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -102,7 +106,8 @@ private fun LoginScreenContent(
                 onEmailChange = { viewModel.updateEmail(it) },
                 onPasswordChange = { viewModel.updatePassword(it) },
                 onLoginClick = { viewModel.onLoginClick() },
-                onLoginSuccess = onLoginSuccess
+                onLoginSuccess = onLoginSuccess,
+                onOpenLinks = onOpenLinks
             )
         }
     }

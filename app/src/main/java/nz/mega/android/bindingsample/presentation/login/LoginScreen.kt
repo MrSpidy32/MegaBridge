@@ -54,7 +54,8 @@ fun LoginScreen(
     onEmailChange: (String) -> Unit = {},
     onPasswordChange: (String) -> Unit = {},
     onLoginClick: () -> Unit = {},
-    onLoginSuccess: () -> Unit = {}
+    onLoginSuccess: () -> Unit = {},
+    onOpenLinks: () -> Unit = {}
 ) {
     // Handle navigation when login is successful
     LaunchedEffect(uiState) {
@@ -124,6 +125,7 @@ fun LoginScreen(
                 ) {
                     Text(stringResource(R.string.login_text))
                 }
+                androidx.compose.material3.TextButton(onClick = onOpenLinks) { Text("Open MEGA links without an account") }
             }
 
             is LoginUiState.LoggingIn -> {
@@ -208,6 +210,7 @@ fun LoginScreen(
                 ) {
                     Text(stringResource(R.string.login_text))
                 }
+                androidx.compose.material3.TextButton(onClick = onOpenLinks) { Text("Open MEGA links without an account") }
             }
 
             is LoginUiState.Success -> {
