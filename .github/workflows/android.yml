@@ -15,6 +15,7 @@ jobs:
     env:
       BUILD_ARCHS: arm64-v8a
       VCPKG_ROOT: ${{ github.workspace }}/.deps/vcpkg
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.deps/vcpkg-cache
       VCPKG_MAX_CONCURRENCY: 2
     steps:
       - uses: actions/checkout@v4
@@ -38,8 +39,21 @@ jobs:
           git -C "$VCPKG_ROOT" fetch --depth 1 origin 9e593bb18ea69cc5095e012465dcd675a822ed0d
           git -C "$VCPKG_ROOT" checkout --detach FETCH_HEAD
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+      - name: Restore native dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .deps/vcpkg-cache
+          key: megabridge-vcpkg-linux-arm64-${{ github.run_id }}
+          restore-keys: megabridge-vcpkg-linux-arm64-
       - name: Build MEGA SDK bindings
         run: ./scripts/build-mega-sdk.sh
+      - name: Save native dependency cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .deps/vcpkg-cache
+          key: megabridge-vcpkg-linux-arm64-${{ github.run_id }}
       - name: Build Android debug APK
         run: ./gradlew --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
